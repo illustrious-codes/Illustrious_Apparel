@@ -122,8 +122,9 @@ class Product(models.Model):
         return self.title
 
     def get_percentage(self):
-        new_price = (self.price / self.old_price) * 100
-        return new_price 
+        if not self.old_price or self.old_price <= self.price:
+            return 0
+        return (self.old_price - self.price) / self.old_price * 100 
     
 class ProductImages(models.Model):
     images = models.ImageField(upload_to="product-images", default="product.jpg")
@@ -215,5 +216,4 @@ class Address(models.Model):
 
     class Meta:
         verbose_name_plural = "Address"
-
 

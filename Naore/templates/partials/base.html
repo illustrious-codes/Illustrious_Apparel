@@ -91,7 +91,7 @@ document.addEventListener('click', function (e) {
     <div class="announcement-bar">
       <p>
         We deliver nationwide · 2–5 business days &nbsp;·&nbsp; New arrivals every
-        Friday &nbsp;·&nbsp; <a href="\#featured">Shop Now</a>
+        Friday &nbsp;·&nbsp; <a href="/#featured">Shop Now</a>
       </p>
 
 
@@ -237,7 +237,7 @@ onmouseleave="this.style.borderColor='#333';this.style.color='#ccc'">
         <ul class="nav-links" id="navLinks">
           <li><a href="\">Home</a></li>
           <li class="has-dropdown">
-            <a href="\#shop">Shop <i class="fa fa-chevron-down fa-xs"></i></a>
+            <a href="/#shop">Shop <i class="fa fa-chevron-down fa-xs"></i></a>
             <ul class="mega-menu">
               {% for c in categories %}
               <li class="category-item">
@@ -257,8 +257,8 @@ onmouseleave="this.style.borderColor='#333';this.style.color='#ccc'">
               {% endfor %}
             </ul>
           </li>
-          <li><a href="\#featured">Collections</a></li>
-          <li><a href="\#about">About</a></li>
+          <li><a href="/#featured">Collections</a></li>
+          <li><a href="/#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -392,9 +392,9 @@ onmouseleave="this.style.borderColor='#333';this.style.color='#ccc'">
           {% endfor %}
         </ul>
       </li>
-      <li><a href="\#featured" class="mobile-link">Collections</a></li>
-      <li><a href="\#about"    class="mobile-link">About</a></li>
-      <li><a href="\#contact"  class="mobile-link">Contact</a></li>
+      <li><a href="/#featured" class="mobile-link">Collections</a></li>
+      <li><a href="/#about"    class="mobile-link">About</a></li>
+      <li><a href="/#contact"  class="mobile-link">Contact</a></li>
     </ul>
   </div>
   <div class="overlay-bg" id="overlayBg"></div>
@@ -2674,7 +2674,7 @@ body {
         <div class="footer-links">
           <h4>Company</h4>
           <ul>
-            <li><a href="\#about">About Us</a></li>
+            <li><a href="/#about">About Us</a></li>
             <!-- <li><a href="#">Careers</a></li>
             <li><a href="#">Press</a></li>
             <li><a href="#">Privacy Policy</a></li>
@@ -2697,7 +2697,7 @@ body {
       </div>
 
       <div class="footer-bottom">
-        <p>© 2025 Illustrious Apparel. All rights reserved.</p>
+        <p>© {% now "Y" %} Illustrious Apparel. All rights reserved.</p>
         <p>
           Designed by ILLUSTRIOUS CODES < / >
           <i class="fa fa-heart" style="color: #d4af37"></i>

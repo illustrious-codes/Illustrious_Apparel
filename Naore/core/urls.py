@@ -2,7 +2,7 @@ from django.urls import path, include
 from .sitemaps import StaticViewSitemap, ProductSitemap, CategorySitemap
 from core.views import robots_txt
 from core.views import (
-    add_to_cart,
+    # add_to_cart,
     category_product_list_view,
     delete_item_from_cart,
     index,
@@ -36,7 +36,7 @@ urlpatterns = [
 
     path("search/", search_view, name="search"),
 
-    path("add-to-cart/", add_to_cart, name="add-to-cart"),
+    # path("add-to-cart/", add_to_cart, name="add-to-cart"),
 
     path("cart/", cart_view, name="cart"),
 

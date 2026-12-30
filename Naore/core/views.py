@@ -115,148 +115,27 @@ def search_view(request):
 
 
 # def add_to_cart(request):
-#     cart_product = {}
-
-#     cart_product[str(request.GET["id"])] = {
-#         'title': request.GET['title'],
-#         'qty': request.GET['qty'],
-#         'price': request.GET['price'],
-#     }
-
-#     if 'cart_data_obj' is request.session:
-#         if str(request.GET['id']) in request.session["cart_data_obj"]:
-#             cart_data = request.session['cart_data_obj']
-#             cart_data[str(request.GET['id'])]['qty'] = int(cart_product[str(request.GET['id'])]['qty'])
-#             cart_data.update(cart_data)
-#             request.session['cart_data_obj'] = cart_data
-#         else:
-#             cart_data = request.session['cart_data_obj']
-#             cart_data.update(cart_product)
-#             request.session['cart_data_obj'] = cart_data
-#     else:
-#         request.session['cart_data_obj'] = cart_product
-#     return JsonResponse({"data": request.session["cart_data_obj"], 'totalcartitems': len(request.session["cart_data_obj"])})
-
-
-
-# def add_to_cart(request):
-#     product_id = str(request.GET["id"])
-#     qty = int(request.GET['qty'])
-    
-#     # Prepare current product
-#     cart_product = {
-#         product_id: {
-#             'pid': product_id,
-#             'title': request.GET['title'],
-#             'qty': qty,
-#             'price': request.GET['price'],
-#         }
-#     }
-
-#     # If cart exists
-#     if 'cart_data_obj' in request.session:
-#         cart_data = request.session['cart_data_obj']
-
-#         # If product already in cart → add quantity
-#         if product_id in cart_data:
-#             cart_data[product_id]['qty'] += qty
-#         else:
-#             # Add new product
-#             cart_data.update(cart_product)
-
-#         request.session['cart_data_obj'] = cart_data
-
-#     # If cart does not exist → create
-#     else:
-#         request.session['cart_data_obj'] = cart_product
-
-#     return JsonResponse({
-#         "data": request.session["cart_data_obj"],
-#         "totalcartitems": len(request.session["cart_data_obj"])
-#     })
-
-
-def add_to_cart(request):
-    product_id = str(request.GET["id"])      # numeric ID (optional)
-    product_pid = request.GET["pid"]         # real PID
-    qty = int(request.GET['qty'])
-    old_price = request.GET.get('old_price', '')
-
-
-    cart_product = {
-        product_id: {                        # use PID as the cart key
-            'pid': product_pid,               # use real PID
-            'title': request.GET['title'],
-            'qty': qty,
-            'price': request.GET['price'],
-            'image': request.GET.get('image', ''),
-            'old_price': old_price,
-        }
-    }
-
-    # If cart exists
-    if 'cart_data_obj' in request.session:
-        cart_data = request.session['cart_data_obj']
-
-        if product_pid in cart_data:
-            cart_data[product_pid]['qty'] += qty
-        else:
-            cart_data.update(cart_product)
-
-        request.session['cart_data_obj'] = cart_data
-
+    # Price, title and image come from the database, never from the browser.
+    product = get_object_or_404(Product, pid=request.GET.get("pid"))
+    try:
+        qty = max(1, int(request.GET.get("qty", 1)))
+    except ValueError:
+        qty = 1
+    key = str(product.id)
+    cart_data = request.session.get("cart_data_obj", {})
+    if key in cart_data:
+        cart_data[key]["qty"] = int(cart_data[key]["qty"]) + qty
     else:
-        request.session['cart_data_obj'] = cart_product
-
-    return JsonResponse({
-        "data": request.session["cart_data_obj"],
-        "totalcartitems": len(request.session["cart_data_obj"])
-    })
-
-
-
-# def cart_view(request):
-#     cart_total_amount = 0
-#     if 'cart_data_obj' in request.session:
-#         for p_id, item in request.session['cart_data_obj'].items():
-#             price = item["price"].replace("#", "")
-#             cart_total_amount += int(item['qty']) * float(item[price])
-#         return render(request, "core/cart.html", {
-#         "cart_data": request.session["cart_data_obj"],
-#         "totalcartitems": len(request.session["cart_data_obj"]), "cart_total_amount": cart_total_amount
-#     })
-#     else:
-#         message.warning(request, "Your cart is empty")
-#         return redirect("core.index")
-#         return render(request, "core/cart.html", {
-#         "cart_data": "",
-#         "totalcartitems": len(request.session["cart_data_obj"]), "cart_total_amount": cart_total_amount
-#     })
-
-
-
-# def cart_view(request):
-#     cart_total_amount = 0
-    
-#     if 'cart_data_obj' in request.session:
-
-#         for p_id, item in request.session['cart_data_obj'].items():
-#             price = item["price"].replace("#", "").strip()
-#             cart_total_amount += int(item['qty']) * float(price)
-
-
-
-#         return render(request, "core/cart.html", {
-#             "cart_data": request.session["cart_data_obj"],
-#             "totalcartitems": len(request.session["cart_data_obj"]),
-#             "cart_total_amount": cart_total_amount
-            
-#         })
-    
-#     else:
-#         messages.warning(request, "Your cart is empty")
-#         return redirect("core:index")
-
+        cart_data[key] = {
+            "pid": str(product.pid),
+            "title": product.title,
+            "qty": qty,
+            "price": str(product.price),
+            "old_price": str(product.old_price),
+            "image": product.image.url if product.image else "",
+        }
+    request.session["cart_data_obj"] = cart_data
+    return JsonResponse({"data": cart_data, "totalcartitems": len(cart_data)})
 
 def cart_view(request):
     cart_total_amount = 0
