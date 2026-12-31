@@ -1264,22 +1264,7 @@
             </div>
 
             <!-- Add to Cart → WhatsApp -->
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="
-                flex: 1 1 160px;
-                min-width: 0;
-                text-decoration: none;
-                display: flex;
-              "
-              onclick="sendToWhatsApp(event, 'cart')"
-            >
-              <div style="display:flex;gap:8px;width:100%;margin-bottom:10px">
-<select id="ia-size" style="flex:1;padding:12px;border:1px solid #d4af37"><option value="">Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<select id="ia-colour" style="flex:1;padding:12px;border:1px solid #d4af37"><option value="">Colour</option><option>Black</option><option>White</option><option>Gold</option></select></div>
-<button
+            <div style="flex:1;min-width:0"><button
                 class="cart-btn" type="button" onclick="iaAdd()"
                 style="
                   width: 100%;
@@ -1302,8 +1287,7 @@
               >
                 <i class="fa fa-shopping-bag"></i>
                 Buy now on whatsapp
-              </button>
-            </a>
+              </button></div>
           </div>
           <!-- ══ END Quantity + Add to Cart row ══ -->
 
@@ -1494,7 +1478,7 @@
               "
             >
               <i
-                class="fa-brands fa-whatsapp"
+                class="fa fa-credit-card"
                 style="
                   color: #d4af37;
                   font-size: 18px;
@@ -1509,10 +1493,10 @@
                   letter-spacing: 1px;
                   display: block;
                 "
-                >Easy WhatsApp Ordering</span
+                >Secure Payment</span
               >
               <span style="font-size: 9px; color: #555; display: block"
-                >Order directly through WhatsApp in minutes.</span
+                >Pay safely with Paystack.</span
               >
             </div>
             <div
@@ -1810,53 +1794,6 @@
       .catch(() => alert("Could not add to cart. Please try again."));
   }
 
-  function sendToWhatsApp(event, type) {
-    event.preventDefault();
-    const qty =
-      document.getElementById("product-quantity-{{ p.id }}").value || 1;
-    const title = "{{ p.title|escapejs }}" + " (Size: " + (document.getElementById("ia-size").value || "not chosen") + ", Colour: " + (document.getElementById("ia-colour").value || "not chosen") + ")";
-    const price = "{{ p.price }}";
-    const phone = "2349057058845";
-    const productUrl = "{{ request.build_absolute_uri }}";
-
-    if (typeof fbq === "function") {
-      fbq("track", "Contact", {
-        content_name: "{{ p.title|escapejs }}",
-        value: parseFloat("{{ p.price }}"),
-        currency: "NGN",
-      });
-    }
-
-    let message = "";
-    if (type === "cart") {
-      message =
-        "Hello Illustrious Apparel! I want to order: " +
-        qty +
-        " piece(s)\n\nProduct: " +
-        title +
-        "\nPrice: ₦" +
-        price +
-        "\nLink: " +
-        productUrl +
-        "\n\nPlease confirm availability.";
-    } else {
-      message =
-        "Hello Illustrious Apparel! I want to BUY NOW: " +
-        qty +
-        " piece(s)\n\nProduct: " +
-        title +
-        "\nPrice: ₦" +
-        price +
-        "\nLink: " +
-        productUrl +
-        "\n\nPlease send me payment details.";
-    }
-
-    window.open(
-      "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
-      "_blank"
-    );
-  }
 
   fbq("track", "ViewContent", {
     content_name: "{{ p.title|escapejs }}",

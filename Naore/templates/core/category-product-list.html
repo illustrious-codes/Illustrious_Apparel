@@ -270,29 +270,7 @@
       </a>
         <!-- <button class="add-to-cart-btn">Add to Cart</button> -->
 
-        <a href="https://wa.me/2349057058845?text=Hello%20Illustrious%20Codes!%20I%20want%20to%20order%3A%0A%0AProduct%3A%20{{ p.title }},%0APrice%3A%20%E2%82%A6{{ p.price }}%0A%0APlease%20confirm%20availability."
-  target="_blank"
-  rel="noopener noreferrer"
-  style="text-decoration: none; display: block; margin-top: auto;"
->
-  <button
-    class="cart-btn add-to-cart-btn"
-    data-index="{{ p.id }}"
-    style="
-      width: 100%; padding: 11px 16px;
-      background: transparent;
-      border: 1px solid #333;
-      color: #ccc;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 3px; text-transform: uppercase;
-      cursor: pointer;
-      transition: background .2s, border-color .2s, color .2s;
-    "
-    onmouseenter="this.style.background='#D4AF37'; this.style.borderColor='#D4AF37'; this.style.color='#0a0a0a'"
-    onmouseleave="this.style.background='transparent'; this.style.borderColor='#333'; this.style.color='#ccc'"
-  >Buy now</button>
-</a>
+        <a href="/product/{{ p.pid }}/" style="display:block;text-align:center;padding:11px;background:#0a0a0a;color:#d4af37;border:1px solid #d4af37">Add to Cart</a>
 
       </div>
     </div>
