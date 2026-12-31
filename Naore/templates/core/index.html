@@ -238,7 +238,7 @@
   style="text-decoration: none; display: block; margin-top: auto;"
 >
   <button
-    class="cart-btn add-to-cart-btn"
+    class="cart-btn" type="button" onclick="event.preventDefault(); location.href='/product/{{ p.pid }}/'"
     data-index="{{ p.id }}"
     style="
       width: 100%; padding: 11px 16px;

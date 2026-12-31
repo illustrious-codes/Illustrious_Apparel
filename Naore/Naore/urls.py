@@ -23,6 +23,8 @@ from django.views.generic import TemplateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("", include("shop.urls")),
+    path("accounts/", include("allauth.urls")),
     path("", include("core.urls")),
     path("user/", include("userauths.urls")),
     path('robots.txt', TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),

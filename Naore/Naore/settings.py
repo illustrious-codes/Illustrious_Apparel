@@ -232,3 +232,23 @@ LOGGING = {
         },
     },
 }
+# Checkout and Google sign-in
+from decouple import config
+INSTALLED_APPS += ["shop", "allauth", "allauth.account", "allauth.socialaccount", "allauth.socialaccount.providers.google"]
+MIDDLEWARE += ["allauth.account.middleware.AccountMiddleware"]
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend", "allauth.account.auth_backends.AuthenticationBackend"]
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+LOGIN_REDIRECT_URL = "/"
+SOCIALACCOUNT_PROVIDERS = {"google": {"APP": {"client_id": config("GOOGLE_CLIENT_ID", default=""), "secret": config("GOOGLE_CLIENT_SECRET", default="")}, "SCOPE": ["profile", "email"]}}
+PAYSTACK_SECRET_KEY = config("PAYSTACK_SECRET_KEY", default="")
+
+# Email (prints to the terminal until EMAIL_HOST is set)
+EMAIL_HOST = config("EMAIL_HOST", default="")
+EMAIL_PORT = config("EMAIL_PORT", default=587, cast=int)
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
+DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="orders@illustriousapparel.com.ng")
+if not EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

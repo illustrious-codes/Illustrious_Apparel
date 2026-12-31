@@ -1,0 +1,6 @@
+{% extends "partials/base.html" %}{% block content %}{% include "shop/style.html" %}<div class="ia"><h1>Help and policies</h1>
+<h2 id="delivery">Delivery</h2>{% for s, fee, time in states %}<p>{{ s }}: ₦{{ fee }}, {{ time }}</p>{% endfor %}
+<h2 id="returns">Returns, exchanges and refunds</h2><p>[PLACEHOLDER] Ask within 7 days of delivery. Items must be unworn with tags. Refunds are paid within 7 business days after inspection. We cover return delivery for wrong or faulty items.</p>
+<h2 id="privacy">Privacy policy</h2><p>[DRAFT] We collect your name, email, phone and address to process and deliver orders and to run your account. Paystack handles payments, and our delivery and hosting providers process data for us. Google shares your name and email if you sign in with it. You can ask us to see, correct or delete your data.</p>
+<h2 id="terms">Terms of service</h2><p>[DRAFT] Prices are in naira. An order is confirmed once payment is verified. If an item is unavailable, we will offer a replacement or a full refund. Your rights under Nigerian consumer law are not affected.</p>
+<h2 id="faq">FAQ</h2><p><strong>Do I need an account?</strong> No, you can check out as a guest.</p><p><strong>Where is my order?</strong> Use <a href="{% url 'shop:track' %}">order tracking</a>.</p></div>{% endblock %}

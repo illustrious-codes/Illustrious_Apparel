@@ -1276,8 +1276,11 @@
               "
               onclick="sendToWhatsApp(event, 'cart')"
             >
-              <button
-                class="cart-btn add-to-cart-btn"
+              <div style="display:flex;gap:8px;width:100%;margin-bottom:10px">
+<select id="ia-size" style="flex:1;padding:12px;border:1px solid #d4af37"><option value="">Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<select id="ia-colour" style="flex:1;padding:12px;border:1px solid #d4af37"><option value="">Colour</option><option>Black</option><option>White</option><option>Gold</option></select></div>
+<button
+                class="cart-btn" type="button" onclick="iaAdd()"
                 style="
                   width: 100%;
                   padding: 16px 24px;
@@ -1797,11 +1800,21 @@
 
   /* ── WHATSAPP ────────────────────────────────────── */
 
+  function iaAdd() {
+    const size = document.getElementById("ia-size").value;
+    const colour = document.getElementById("ia-colour").value;
+    if (!size || !colour) return alert("Please choose a size and colour.");
+    const qty = document.getElementById("product-quantity-{{ p.id }}").value || 1;
+    fetch("/add-to-cart/?" + new URLSearchParams({ pid: "{{ p.pid|escapejs }}", qty, size, colour }))
+      .then((r) => { if (!r.ok) throw r; location.href = "/cart/"; })
+      .catch(() => alert("Could not add to cart. Please try again."));
+  }
+
   function sendToWhatsApp(event, type) {
     event.preventDefault();
     const qty =
       document.getElementById("product-quantity-{{ p.id }}").value || 1;
-    const title = "{{ p.title|escapejs }}";
+    const title = "{{ p.title|escapejs }}" + " (Size: " + (document.getElementById("ia-size").value || "not chosen") + ", Colour: " + (document.getElementById("ia-colour").value || "not chosen") + ")";
     const price = "{{ p.price }}";
     const phone = "2349057058845";
     const productUrl = "{{ request.build_absolute_uri }}";

@@ -1,5 +1,6 @@
 from email import message
 from math import log
+from shop.options import SIZES, COLOURS
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
@@ -114,21 +115,24 @@ def search_view(request):
     return render(request, "core/search.html", context)
 
 
-# def add_to_cart(request):
+def add_to_cart(request):
     # Price, title and image come from the database, never from the browser.
     product = get_object_or_404(Product, pid=request.GET.get("pid"))
     try:
         qty = max(1, int(request.GET.get("qty", 1)))
     except ValueError:
         qty = 1
-    key = str(product.id)
+    size, colour = request.GET.get("size"), request.GET.get("colour")
+    if size not in SIZES or colour not in COLOURS:
+        return JsonResponse({"error": "Choose a size and colour"}, status=400)
+    key = f"{product.id}-{size}-{colour}"
     cart_data = request.session.get("cart_data_obj", {})
     if key in cart_data:
         cart_data[key]["qty"] = int(cart_data[key]["qty"]) + qty
     else:
         cart_data[key] = {
             "pid": str(product.pid),
-            "title": product.title,
+            "title": f"{product.title} ({size}, {colour})",
             "qty": qty,
             "price": str(product.price),
             "old_price": str(product.old_price),

@@ -1,0 +1,10 @@
+{% extends "partials/base.html" %}{% block content %}{% include "shop/style.html" %}<div class="ia">
+<h1>Checkout</h1>{% for m in messages %}<p><strong>{{ m }}</strong></p>{% endfor %}
+{% for i in items %}<p>{{ i.title }} × {{ i.qty }}: ₦{{ i.total }}</p>{% endfor %}
+<p><strong>Subtotal: ₦{{ subtotal|floatformat:2 }}</strong> plus delivery for your state</p>
+{% if not user.is_authenticated %}<p><a href="{% url 'userauths:sign-in' %}">Sign in</a> to keep your order history, or continue as a guest.</p>{% endif %}
+<form method="post">{% csrf_token %}
+<input name="name" placeholder="Full name" required><input type="email" name="email" placeholder="Email" value="{{ user.email }}" required>
+<input type="tel" name="phone" placeholder="Phone" required><textarea name="address" placeholder="Delivery address" required></textarea>
+<select name="state" required><option value="">Choose your state</option>{% for s, fee, time in states %}<option value="{{ s }}">{{ s }}: ₦{{ fee }} delivery, {{ time }}</option>{% endfor %}</select>
+<button>Pay with Paystack</button></form></div>{% endblock %}

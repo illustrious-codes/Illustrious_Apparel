@@ -496,7 +496,7 @@
           <input type="checkbox" id="remember" name="remember" />
           <label for="remember">Remember me</label>
         </div>
-        <a href="{% url 'user_auths:forgot-password' %}" class="forgot-link">
+        <a href="{% url 'account_reset_password' %}" class="forgot-link">
           Forgot Password?
         </a>
       </div>
@@ -516,7 +516,7 @@
       <!-- Register link -->
       <p class="auth-footer-text">
         Don't have an account?
-        <a href="{% url 'user_auths:sign-up' %}">Create Account</a>
+        <a href="{% url 'userauths:sign-up' %}">Create Account</a>
       </p>
     </form>
   </div>
@@ -539,4 +539,5 @@
   }
 </script>
 
+<form method="post" action="/accounts/google/login/" style="text-align:center;margin:16px 0">{% csrf_token %}<button type="submit" style="padding:12px 20px;background:#0a0a0a;color:#d4af37;border:1px solid #d4af37">Continue with Google</button></form>
 {% endblock content %}

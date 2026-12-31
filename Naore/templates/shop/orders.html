@@ -1,0 +1,2 @@
+{% extends "partials/base.html" %}{% block content %}{% include "shop/style.html" %}<div class="ia"><h1>My orders</h1>
+{% for o in orders %}<p><strong>{{ o.reference }}</strong>, {{ o.created|date:"j M Y" }}: ₦{{ o.total }}, {{ o.get_status_display }}</p>{% empty %}<p>You have no orders yet.</p>{% endfor %}</div>{% endblock %}
