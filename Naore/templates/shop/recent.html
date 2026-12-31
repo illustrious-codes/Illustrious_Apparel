@@ -1,0 +1,10 @@
+{% if recent_products %}<section style="padding:60px 18px;max-width:1240px;margin:0 auto">
+  <div class="section-header"><p class="eyebrow">@illustriouscodes</p><h2>{{ recent_title }}</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+    {% for p in recent_products %}<a href="{% url 'core:product-detail' p.pid %}" style="display:block;text-decoration:none;color:inherit">
+      {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.title }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">{% endif %}
+      <span style="display:block;margin-top:8px">{{ p.title }}</span>
+      <span style="display:block;color:#d4af37;font-weight:700">₦{{ p.price }}</span></a>{% endfor %}
+  </div>
+  <p style="text-align:center;margin-top:28px"><a href="https://vm.tiktok.com/ZS9h86jh8PKQx-z6mdf/" style="display:inline-block;color:#d4af37;border:1px solid #d4af37;padding:12px 24px">Follow @illustriouscodes</a></p>
+</section>{% endif %}

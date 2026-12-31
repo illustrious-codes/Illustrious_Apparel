@@ -255,3 +255,5 @@ if not EMAIL_HOST:
 
 # Show shop categories in the menu on every page
 TEMPLATES[0]["OPTIONS"]["context_processors"].append("shop.context.categories")
+
+TEMPLATES[0]["OPTIONS"]["context_processors"].append("shop.context.recently_viewed")
