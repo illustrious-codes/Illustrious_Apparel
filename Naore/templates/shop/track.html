@@ -1,6 +1,10 @@
 {% extends "partials/base.html" %}{% block content %}{% include "shop/style.html" %}<div class="ia"><h1>Track your order</h1>
 {% if order %}<p><strong>{{ order.reference }}</strong>: {{ order.get_status_display }}</p>
+{% for name, done in steps %}<p style="border-left:4px solid {% if done %}#d4af37{% else %}#666{% endif %};padding-left:12px{% if not done %};opacity:.5{% endif %}">{% if done %}✓{% else %}○{% endif %} {{ name }}</p>{% endfor %}
+{% if steps and order.status != "delivered" %}<p>Usual delivery to {{ order.state }}: {{ eta }}.</p>{% endif %}
 {% for i in order.items %}<p>{{ i.title }} × {{ i.qty }}</p>{% endfor %}<p>Total: ₦{{ order.total }} (delivery ₦{{ order.delivery_fee }})</p>
 {% if order.status == "pending" %}<p>We have not confirmed your payment yet. If you were charged, contact us with your reference before paying again.</p>{% endif %}
+<p><a href="https://wa.me/2349057058845?text={% filter urlencode %}Hello Illustrious Apparel, I have a question about my order {{ order.reference }}.{% endfilter %}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:14px;background:#25D366;color:#000;text-decoration:none;font-weight:700">Message us on WhatsApp</a></p>
+<h2>Track another order</h2>
 {% elif searched %}<p>No order found. Check the reference and email.</p>{% endif %}
 <form method="post" action="{% url 'shop:track' %}">{% csrf_token %}<input name="reference" placeholder="Order reference, e.g. IA-1a2b3c" required><input type="email" name="email" placeholder="Email used to order" required><button>Track order</button></form></div>{% endblock %}

@@ -121,7 +121,7 @@ def callback(request):
     order = confirm(request.GET.get("reference", ""))
     if order and order.status != "pending":
         request.session.pop("cart_data_obj", None)
-    return render(request, "shop/track.html", {"order": order, "searched": True})
+    return redirect(reverse("shop:track") + "?reference=" + order.reference) if order and request.user.is_authenticated and order.user == request.user else render(request, "shop/track.html", {"order": order, "searched": True})
 
 @csrf_exempt
 @require_POST
@@ -135,9 +135,19 @@ def webhook(request):
     return HttpResponse(status=200)
 
 def track(request):
-    ref, email = request.POST.get("reference", "").strip(), request.POST.get("email", "").strip()
-    order = Order.objects.filter(reference=ref, email__iexact=email).first() if ref else None
-    return render(request, "shop/track.html", {"order": order, "searched": bool(ref)})
+    ref = (request.POST.get("reference") or request.GET.get("reference") or "").strip()
+    email = request.POST.get("email", "").strip()
+    order = None
+    if ref and request.method == "POST":
+        order = Order.objects.filter(reference__iexact=ref, email__iexact=email).first()
+    elif ref and request.user.is_authenticated:
+        order = Order.objects.filter(reference=ref, user=request.user).first()
+    steps = []
+    if order and order.status not in ("pending", "cancelled"):
+        names = ["paid", "processing", "shipped", "delivered"]
+        steps = [(n.title(), i <= names.index(order.status)) for i, n in enumerate(names)]
+    eta = rate(order.state)[1] if order else ""
+    return render(request, "shop/track.html", {"order": order, "searched": bool(ref), "steps": steps, "eta": eta})
 
 @login_required
 def my_orders(request):
