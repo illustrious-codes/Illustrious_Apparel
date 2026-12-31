@@ -459,35 +459,21 @@
     <form class="auth-form" action="" method="POST" id="login-in">
       {% csrf_token %}
 
-      <!-- Username -->
       <div class="form-group">
-        <label for="{{ form.username.id_for_label }}">Username</label>
+        <label for="id_email">Email</label>
         <div class="input-wrap">
-          <i class="fa fa-user input-icon"></i>
-          {{ form.username }}
+          <i class="fa fa-envelope input-icon"></i>
+          <input type="email" name="email" id="id_email" autocomplete="email" placeholder="Email" required />
         </div>
-        {% if form.username.errors %}
-        <span class="field-error">{{ form.username.errors|join:", " }}</span>
-        {% endif %}
       </div>
 
-      <!-- Password -->
       <div class="form-group">
-        <label for="{{ form.password.id_for_label }}">Password</label>
+        <label for="id_password">Password</label>
         <div class="input-wrap">
           <i class="fa fa-lock input-icon"></i>
-          {{ form.password }}
-          <button
-            type="button"
-            class="pw-toggle"
-            onclick="togglePw('{{ form.password.id_for_label }}', this)"
-          >
-            <i class="fa fa-eye"></i>
-          </button>
+          <input type="password" name="password" id="id_password" autocomplete="current-password" placeholder="Password" required />
+          <button type="button" class="pw-toggle" onclick="togglePw('id_password', this)"><i class="fa fa-eye"></i></button>
         </div>
-        {% if form.password.errors %}
-        <span class="field-error">{{ form.password.errors|join:", " }}</span>
-        {% endif %}
       </div>
 
       <!-- Remember me + Forgot password -->
@@ -503,15 +489,6 @@
 
       <!-- Submit -->
       <button type="submit" class="auth-submit">Sign In</button>
-
-      <div class="auth-or"><span>or continue with</span></div>
-
-      <div class="social-btns">
-        <a href="#" class="social-btn"><i class="fab fa-google"></i> Google</a>
-        <a href="#" class="social-btn"
-          ><i class="fab fa-facebook-f"></i> Facebook</a
-        >
-      </div>
 
       <!-- Register link -->
       <p class="auth-footer-text">

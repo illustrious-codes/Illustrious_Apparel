@@ -252,3 +252,6 @@ EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="orders@illustriousapparel.com.ng")
 if not EMAIL_HOST:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Show shop categories in the menu on every page
+TEMPLATES[0]["OPTIONS"]["context_processors"].append("shop.context.categories")

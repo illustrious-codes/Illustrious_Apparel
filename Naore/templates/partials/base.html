@@ -260,6 +260,8 @@ onmouseleave="this.style.borderColor='#333';this.style.color='#ccc'">
           <li><a href="/#featured">Collections</a></li>
           <li><a href="/#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
+          {% if user.is_authenticated %}<li><a href="/my-orders/">My orders</a></li><li><a href="/user/sign-out/">Sign out</a></li>
+          {% else %}<li><a href="/user/sign-in/">Sign in</a></li>{% endif %}
         </ul>
 
         <!-- Right icons -->
@@ -395,6 +397,8 @@ onmouseleave="this.style.borderColor='#333';this.style.color='#ccc'">
       <li><a href="/#featured" class="mobile-link">Collections</a></li>
       <li><a href="/#about"    class="mobile-link">About</a></li>
       <li><a href="/#contact"  class="mobile-link">Contact</a></li>
+          {% if user.is_authenticated %}<li><a href="/my-orders/" class="mobile-link">My orders</a></li><li><a href="/user/sign-out/" class="mobile-link">Sign out</a></li>
+          {% else %}<li><a href="/user/sign-in/" class="mobile-link">Sign in</a></li>{% endif %}
     </ul>
   </div>
   <div class="overlay-bg" id="overlayBg"></div>
@@ -2697,7 +2701,7 @@ body {
       </div>
 
       <div class="footer-bottom">
-        <p><a href="/help/#delivery">Delivery</a> | <a href="/help/#returns">Returns</a> | <a href="/help/#privacy">Privacy</a> | <a href="/help/#terms">Terms</a> | <a href="/help/#faq">FAQ</a> | <a href="/track-order/">Track order</a> | <a href="/my-orders/">My orders</a> | <a href="/user/sign-in/">Sign in</a> | <a href="/user/sign-up/">Create account</a></p>
+        <p><a href="/help/#delivery">Delivery</a> | <a href="/help/#returns">Returns</a> | <a href="/help/#privacy">Privacy</a> | <a href="/help/#terms">Terms</a> | <a href="/help/#faq">FAQ</a> | <a href="/track-order/">Track order</a> | {% if user.is_authenticated %}<a href="/my-orders/">My orders</a> | <a href="/user/sign-out/">Sign out</a>{% else %}<a href="/user/sign-in/">Sign in</a> | <a href="/user/sign-up/">Create account</a>{% endif %}</p>
         <p>© {% now "Y" %} Illustrious Apparel. All rights reserved.</p>
         <p>
           Designed by ILLUSTRIOUS CODES < / >
@@ -2994,5 +2998,19 @@ document.addEventListener("DOMContentLoaded", function() {
     <script src="{% static 'js/script.js' %}"></script>
   <a href="/cart/" style="position:fixed;left:16px;bottom:16px;z-index:999;padding:12px 18px;background:#0a0a0a;color:#d4af37;border:1px solid #d4af37;border-radius:30px;text-decoration:none">Cart ({{ request.session.cart_data_obj|length }})</a>
 <style>.footer-bottom a{display:inline!important}.footer-bottom{padding-bottom:90px!important}</style>
+<script>
+/* Runs first, so the menu's other click handlers cannot close it or toggle twice */
+document.addEventListener("click", function (e) {
+  const toggle = e.target.closest("#mobileShopToggle");
+  if (!toggle) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const list = toggle.parentElement.querySelector("ul");
+  const open = list.style.display !== "flex";
+  list.style.display = open ? "flex" : "none";
+  const icon = toggle.querySelector("i");
+  if (icon) icon.style.transform = open ? "rotate(180deg)" : "";
+}, true);
+</script>
 </body>
 </html>
