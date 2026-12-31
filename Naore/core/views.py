@@ -1,6 +1,5 @@
 from email import message
 from math import log
-from shop.options import SIZES, COLOURS
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
@@ -122,9 +121,14 @@ def add_to_cart(request):
         qty = max(1, int(request.GET.get("qty", 1)))
     except ValueError:
         qty = 1
-    size, colour = request.GET.get("size"), request.GET.get("colour")
-    if size not in SIZES or colour not in COLOURS:
+    options = getattr(product, "options", None)
+    sizes = options.size_list() if options else []
+    colours = [name for name, _ in options.colour_list()] if options else []
+    size, colour = request.GET.get("size", ""), request.GET.get("colour", "")
+    if (sizes and size not in sizes) or (colours and colour not in colours):
         return JsonResponse({"error": "Choose a size and colour"}, status=400)
+    size, colour = size if sizes else "", colour if colours else ""
+    variant = ", ".join(x for x in (size, colour) if x)
     key = f"{product.id}-{size}-{colour}"
     cart_data = request.session.get("cart_data_obj", {})
     if key in cart_data:
@@ -132,7 +136,7 @@ def add_to_cart(request):
     else:
         cart_data[key] = {
             "pid": str(product.pid),
-            "title": f"{product.title} ({size}, {colour})",
+            "title": f"{product.title} ({variant})" if variant else product.title,
             "qty": qty,
             "price": str(product.price),
             "old_price": str(product.old_price),

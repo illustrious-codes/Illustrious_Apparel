@@ -78,6 +78,7 @@ def checkout(request):
                 reference="IA-" + secrets.token_hex(6), items=items, delivery_fee=fee,
                 total=round(subtotal + fee, 2),
                 user=request.user if request.user.is_authenticated else None, **data)
+            reply = None
             try:
                 reply = requests.post(API + "initialize", headers=auth(), timeout=20, json={
                     "email": order.email, "amount": int(round(order.total * 100)), "currency": "NGN",
@@ -85,7 +86,8 @@ def checkout(request):
                     "callback_url": request.build_absolute_uri(reverse("shop:callback")),
                 }).json()
                 return redirect(reply["data"]["authorization_url"])
-            except (requests.RequestException, ValueError, KeyError, TypeError):
+            except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+                print("PAYSTACK ERROR:", repr(e), reply, flush=True)
                 messages.error(request, "Payment could not start. Please try again.")
     states = [(s, *rate(s)) for s in STATES]
     return render(request, "shop/checkout.html", {"items": items, "subtotal": subtotal, "states": states})

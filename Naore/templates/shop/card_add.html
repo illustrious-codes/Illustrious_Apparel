@@ -1,16 +1,24 @@
-<div class="ia-card" data-pid="{{ p.pid }}" style="margin-top:10px">
-  <div style="display:flex;gap:6px">
-    <select class="ia-s" style="flex:1;min-width:0;padding:8px"><option value="">Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-    <select class="ia-c" style="flex:1;min-width:0;padding:8px"><option value="">Colour</option><option>Black</option><option>White</option><option>Gold</option></select>
-  </div>
-  <button type="button" onclick="iaCard(this)" style="width:100%;margin-top:6px;padding:11px;background:#d4af37;color:#0a0a0a;border:0;font-weight:700">Add to Cart</button>
+<div class="ia-card" data-pid="{{ p.pid }}" data-id="{{ p.id }}" style="margin-top:10px;width:100%">
+  {% if p.options.size_list %}<select class="ia-s" style="width:100%;padding:9px;margin-bottom:8px"><option value="">Choose size</option>{% for s in p.options.size_list %}<option>{{ s }}</option>{% endfor %}</select>{% endif %}
+  {% if p.options.colour_list %}<div class="ia-cols" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">{% for name, css in p.options.colour_list %}<button type="button" data-name="{{ name }}" data-css="{{ css }}" onclick="iaPick(this)" style="padding:8px 12px;background:transparent;color:inherit;border:1px solid #888;border-radius:4px">{{ name }}</button>{% endfor %}</div>{% endif %}
+  <button type="button" class="ia-go" onclick="iaCard(this)" style="width:100%;padding:12px;background:#d4af37;color:#0a0a0a;border:0;font-weight:700">Add to Cart</button>
 </div>
 <script>
+window.iaPick = window.iaPick || function (btn) {
+  btn.parentNode.querySelectorAll("button").forEach((b) => { b.style.background = "transparent"; b.style.color = "inherit"; b.style.outline = ""; delete b.dataset.on; });
+  btn.dataset.on = "1";
+  btn.style.background = btn.dataset.css;
+  btn.style.outline = "2px solid #d4af37";
+  const rgb = (getComputedStyle(btn).backgroundColor.match(/\d+/g) || [0, 0, 0]).map(Number);
+  btn.style.color = rgb[0] * 0.3 + rgb[1] * 0.6 + rgb[2] * 0.1 > 140 ? "#000" : "#fff";
+};
 window.iaCard = window.iaCard || function (btn) {
   const box = btn.closest(".ia-card");
-  const size = box.querySelector(".ia-s").value, colour = box.querySelector(".ia-c").value;
-  if (!size || !colour) return alert("Please choose a size and colour.");
-  fetch("/add-to-cart/?" + new URLSearchParams({ pid: box.dataset.pid, qty: 1, size, colour }))
+  const s = box.querySelector(".ia-s"), cols = box.querySelector(".ia-cols"), picked = box.querySelector("[data-on]");
+  if (s && !s.value) return alert("Please choose a size.");
+  if (cols && !picked) return alert("Please choose a colour.");
+  const q = document.getElementById("product-quantity-" + box.dataset.id);
+  fetch("/add-to-cart/?" + new URLSearchParams({ pid: box.dataset.pid, qty: q ? q.value : 1, size: s ? s.value : "", colour: picked ? picked.dataset.name : "" }))
     .then((r) => { if (!r.ok) throw r; location.href = "/cart/"; })
     .catch(() => alert("Could not add to cart. Please try again."));
 };

@@ -15,3 +15,18 @@ class Order(models.Model):
     total = models.DecimalField(max_digits=12, decimal_places=2)
     status = models.CharField(max_length=12, choices=STATUS, default="pending")
     created = models.DateTimeField(auto_now_add=True)
+
+class ProductOptions(models.Model):
+    product = models.OneToOneField("core.Product", on_delete=models.CASCADE, related_name="options")
+    sizes = models.CharField(max_length=300, blank=True, help_text="Separate with commas, e.g. 41, 42, 43 or S, M, L")
+    colours = models.CharField(max_length=300, blank=True, help_text="e.g. Black, White, Red. For unusual colours add a code: Wine:#722f37")
+
+    class Meta:
+        verbose_name_plural = "Sizes and colours"
+
+    def size_list(self):
+        return [x.strip() for x in self.sizes.split(",") if x.strip()]
+
+    def colour_list(self):
+        pairs = (x.partition(":") for x in self.colours.split(",") if x.strip())
+        return [(n.strip(), c.strip() or n.strip().replace(" ", "").lower()) for n, _, c in pairs]
