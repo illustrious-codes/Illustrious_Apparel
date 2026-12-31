@@ -17,7 +17,7 @@ from .models import Order
 API = "https://api.paystack.co/transaction/"
 
 def auth():
-    return {"Authorization": f"Bearer {settings.PAYSTACK_SECRET_KEY}"}
+    return {"Authorization": f"Bearer {settings.PAYSTACK_SECRET_KEY.strip()}"}
 
 def cart_items(request):
     items = []
@@ -88,7 +88,12 @@ def checkout(request):
                 return redirect(reply["data"]["authorization_url"])
             except (requests.RequestException, ValueError, KeyError, TypeError) as e:
                 print("PAYSTACK ERROR:", repr(e), reply, flush=True)
-                messages.error(request, "Payment could not start. Please try again.")
+                why = (reply or {}).get("message") if isinstance(reply, dict) else None
+                why = why or type(e).__name__
+                if not settings.PAYSTACK_SECRET_KEY:
+                    why = "PAYSTACK_SECRET_KEY is missing from .env"
+                messages.error(request, "Payment could not start. Please try again."
+                               + (f" (Reason: {why})" if settings.DEBUG else ""))
     states = [(s, *rate(s)) for s in STATES]
     return render(request, "shop/checkout.html", {"items": items, "subtotal": subtotal, "states": states})
 
