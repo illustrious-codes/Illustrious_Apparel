@@ -1,0 +1,17 @@
+<div class="ia-card" data-pid="{{ p.pid }}" style="margin-top:10px">
+  <div style="display:flex;gap:6px">
+    <select class="ia-s" style="flex:1;min-width:0;padding:8px"><option value="">Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <select class="ia-c" style="flex:1;min-width:0;padding:8px"><option value="">Colour</option><option>Black</option><option>White</option><option>Gold</option></select>
+  </div>
+  <button type="button" onclick="iaCard(this)" style="width:100%;margin-top:6px;padding:11px;background:#d4af37;color:#0a0a0a;border:0;font-weight:700">Add to Cart</button>
+</div>
+<script>
+window.iaCard = window.iaCard || function (btn) {
+  const box = btn.closest(".ia-card");
+  const size = box.querySelector(".ia-s").value, colour = box.querySelector(".ia-c").value;
+  if (!size || !colour) return alert("Please choose a size and colour.");
+  fetch("/add-to-cart/?" + new URLSearchParams({ pid: box.dataset.pid, qty: 1, size, colour }))
+    .then((r) => { if (!r.ok) throw r; location.href = "/cart/"; })
+    .catch(() => alert("Could not add to cart. Please try again."));
+};
+</script>
